@@ -16,3 +16,10 @@ jobs:
       - run: node --check src/cassandra.js
       - run: node tests/test.js
       - run: node scripts/run.js > replay.json && cmp replay.json results/illustrative.json
+      - name: Build Lean formalization
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formal
+          auto-config: false
+          build: true
+          test: false
