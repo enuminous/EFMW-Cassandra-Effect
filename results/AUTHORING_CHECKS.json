@@ -1,0 +1,6 @@
+{
+  "runtime": "JavaScript authoring isolate",
+  "checks": 45,
+  "verdict": "PASS",
+  "limits": "Model checks executed here; Node/browser/CI execution not asserted."
+}

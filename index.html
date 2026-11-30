@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Cassandra: an EFMW laboratory for warning, reputation, evidence, and corrective action."><title>Cassandra — The City That Would Not Listen</title><style>
+:root{color-scheme:dark;--bg:#111413;--panel:#1a201e;--ink:#eee7d6;--muted:#c1b9a8;--line:#39433f;--amber:#efbd71;--green:#9bd0ba;--rust:#f1a693;--serif:Georgia,"Times New Roman",serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}a{color:var(--amber);text-underline-offset:3px}a:hover{color:#fff}button,input,select{font:inherit}button,select,input[type=number]{border:1px solid var(--line);border-radius:6px;background:#202a25;color:var(--ink);padding:.65rem .85rem}button{cursor:pointer;font-weight:650}button:hover:not(:disabled){border-color:var(--amber)}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--amber);color:#19140d;border-color:var(--amber)}:focus-visible{outline:3px solid var(--amber);outline-offset:3px}input[type=range]{width:100%;accent-color:var(--amber)}header{padding:0 max(5vw,1.25rem);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}.brand{font-size:.78rem;letter-spacing:.19em;text-transform:uppercase;color:var(--amber);font-weight:700}nav{display:flex;gap:1.25rem;flex-wrap:wrap;font-size:.85rem;padding:.85rem 0}nav a{color:var(--muted);text-decoration:none}main{max-width:1200px;margin:auto;padding:0 1.4rem 4rem}.hero{padding:5.5rem 0 3.5rem;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1.7fr 1fr;gap:3rem;align-items:center}.eyebrow,.date,.tag,.smallcaps{font-size:.76rem;text-transform:uppercase;letter-spacing:.13em;color:var(--amber);font-weight:700}.hero h1{font:clamp(4.1rem,11vw,8.8rem)/.85 var(--serif);letter-spacing:-.075em;margin:1rem 0 1.6rem}.subtitle{font:clamp(1.25rem,3vw,2rem)/1.25 var(--serif);color:var(--muted);max-width:39rem}.hero aside{border:1px solid var(--line);border-radius:10px;padding:1.8rem;background:radial-gradient(ellipse at top,#27342b,#171c19)}.hero aside p{font:1.35rem/1.5 var(--serif)}.seal{width:118px;height:118px;border-radius:50%;border:1px solid var(--amber);display:grid;place-items:center;font:4rem var(--serif);color:var(--amber);margin-bottom:1.5rem;box-shadow:inset 0 0 0 7px #1e2721,inset 0 0 0 8px #6c674e}.ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.8rem}.cta{padding:.65rem 1rem;border:1px solid var(--amber);text-decoration:none;border-radius:6px;font-weight:650}.section{padding:3.8rem 0;border-bottom:1px solid var(--line);scroll-margin-top:1rem}h2{font:clamp(2.1rem,5vw,3.4rem)/1.07 var(--serif);letter-spacing:-.035em;margin:.5rem 0 1.2rem}h3{font:1.45rem/1.2 var(--serif);margin:.4rem 0 .6rem}p{margin:.65rem 0 1rem}.lead{color:var(--muted);max-width:78ch}.prose{font:1.2rem/1.7 var(--serif);max-width:74ch}.prose:first-letter{font-size:3rem;float:left;line-height:.9;padding-right:.12em;color:var(--amber)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.panel,.historical{padding:1.4rem;border:1px solid var(--line);border-radius:9px;background:var(--panel)}.metric{font:2rem/1.05 var(--serif);font-variant-numeric:tabular-nums;margin:.6rem 0}.decision{font-size:.8rem;letter-spacing:.12em;font-weight:750}.yes{color:var(--green)}.no{color:var(--rust)}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem 1.3rem;margin:1rem 0}.controls label{display:block;color:var(--muted);font-size:.88rem}.controls input[type=number],.controls select{width:100%}output{float:right;color:var(--ink);font-variant-numeric:tabular-nums}.bar{border-left:3px solid var(--amber);padding:.75rem 1rem;background:#20271f;color:var(--ink);margin:1rem 0}.muted,small{color:var(--muted)}.buttonrow{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}.tablewrap{overflow-x:auto;margin:1rem 0}table{border-collapse:collapse;width:100%;font-size:.82rem;white-space:nowrap}th,td{text-align:right;padding:.75rem .55rem;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}thead th{color:var(--amber);font-weight:600}.chartrow{padding:.4rem 0;font-size:.85rem}.track{height:10px;border-radius:99px;background:#303a34;overflow:hidden;margin-top:.3rem}.fill{height:100%;background:var(--amber);border-radius:99px}.chartrow:nth-child(2) .fill{background:var(--green)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:1rem 0}.stats .panel{padding:1rem}.stats small{display:block}.historical{margin:1rem 0}.historical p{max-width:83ch}.question{font:1.1rem/1.5 var(--serif);color:var(--amber)}summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:.88rem}details{padding-top:.6rem;border-top:1px solid var(--line)}code{font-size:.91em;overflow-wrap:anywhere;color:var(--green)}.equation{font:1.35rem/1.5 var(--serif);padding:1.25rem;border-left:2px solid var(--amber);background:#1b211c;overflow-wrap:anywhere}.flow{display:flex;gap:.4rem;align-items:stretch;flex-wrap:wrap;margin:1.4rem 0}.flow span{border:1px solid var(--line);background:var(--panel);padding:.65rem .8rem;border-radius:5px;font-size:.85rem}.flow i{align-self:center;color:var(--amber)}footer{padding:2rem 0;color:var(--muted);font-size:.85rem}.skip{position:absolute;left:-1000px}.skip:focus{left:1rem;top:1rem;background:var(--bg);padding:1rem;z-index:10}[hidden]{display:none!important}@media(max-width:760px){.hero{grid-template-columns:1fr;padding:3.4rem 0 2.5rem;gap:1.5rem}.hero aside{padding:1.3rem}.grid,.three{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{grid-template-columns:1fr}.section{padding:2.6rem 0}nav{gap:.8rem}.hero h1{font-size:clamp(3.7rem,15vw,6rem)}}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="brand">Monolithic / EFMW · CAS-001</div><nav aria-label="Sections"><a href="#prologue">Prologue</a><a href="#identity">Identity</a><a href="#docket">Docket</a><a href="#experiment">Experiment</a><a href="#historicals">Historicals</a><a href="#method">Method</a></nav></header>
+<main id="main"><section class="hero"><div><div class="eyebrow">The archives of corrective judgment · 001</div><h1>Cassandra</h1><div class="subtitle">The city that would not listen. An experiment in what happens between a warning and the power to act.</div><div class="ctas"><a class="cta" href="#identity">Enter the identity laboratory</a><a class="cta" href="#experiment">Run the simulation</a></div></div><aside><div class="seal" aria-hidden="true">Κ</div><div class="smallcaps">A fictional epigraph</div><p>The gate was not closed because the warning was false. The warning was declared false because no one wished to close the gate.</p><small>Original literary framing, not an ancient quotation. A synthetic laboratory; not a demonstrated universal theory.</small></aside></section>
+<section class="section" id="prologue"><div class="eyebrow">Act I · The messenger</div><h2>The right to be tested</h2><p class="prose">Cassandra entered the chamber with a ledger. The men at the table asked for a seal. She brought a second ledger. They asked who had signed it. She brought the measurement, the instrument, the failed prediction, and the means of repeating the test. They asked whether she had studied at the right school.</p><p class="prose">But in the adjacent chamber another prophet was preparing an equally eloquent warning, supported by no measurement at all. A city that believed every dissident would be no wiser than a city that believed every king. The problem was not the absence of belief. It was the absence of a procedure by which belief could be corrected.</p><p class="lead">EFMW treats warning detection, warranted belief, authorized response and observed consequence as distinct stages. No warning receives privileged truth merely because its speaker is rejected. No institution receives privileged truth merely because its officials agree.</p><div class="flow" aria-label="Warning process"><span>Latent hazard</span><i>→</i><span>Warning</span><i>→</i><span>Evidence and review</span><i>→</i><span>Authorized action</span><i>→</i><span>Observed effect</span></div></section>
+<section class="section" id="identity"><div class="eyebrow">Act II · The mask</div><h2>Identity laboratory</h2><p class="lead">One report, two names. The two messengers have identical evidence and review observations. Change only the institutional label. The scores below are constructed decision scores, not probabilities or judgments about real demographic groups.</p><div class="grid"><div class="panel"><h3>The warning</h3><p>A sensor trend and independent observation suggest a possible failure. The report requests a reversible inspection before the deadline.</p><div class="controls"><label for="evidence">Evidence strength <output id="evidenceVal"></output><input type="range" id="evidence" min="0" max="1" step=".01" value=".5"></label><label for="review">Review strength <output id="reviewVal"></output><input type="range" id="review" min="0" max="1" step=".01" value=".5"></label><label for="identityWeight">Status weight <output id="identityWeightVal"></output><input type="range" id="identityWeight" min="0" max=".5" step=".01" value=".22"></label><label for="gate">Decision threshold <output id="gateVal"></output><input type="range" id="gate" min="0" max="1" step=".01" value=".6"></label></div><button id="resetIdentity">Reset paired case</button></div><div class="panel"><h3>The chamber's rule</h3><div class="equation">q = 0.65e + 0.35r + βs<br>Act if q ≥ τ and a warning exists.</div><p>Institutional standing s ∈ {−1,+1}. In the blind arm β = 0. All other quantities remain fixed. This isolates a direct label effect, not total discrimination.</p><p class="muted">A reviewer or an evidence source may still carry hidden identity information; blinding the name alone cannot remove that.</p></div></div><div class="three" style="margin-top:1rem"><article class="panel"><div class="date">Same report · high standing</div><h3>Senior director</h3><div id="highScore" class="metric"></div><div id="highAct" class="decision"></div></article><article class="panel"><div class="date">Same report · low standing</div><h3>External analyst</h3><div id="lowScore" class="metric"></div><div id="lowAct" class="decision"></div></article><article class="panel"><div class="date">Same report · blind</div><h3>Sealed identity</h3><div id="blindScore" class="metric"></div><div id="blindAct" class="decision"></div></article></div><div class="bar" id="identityVerdict" role="status"></div><p id="blindVerdict" class="muted"></p></section>
+<section class="section" id="docket"><div class="eyebrow">Act III · The seal</div><h2>The council docket</h2><p class="lead">You are the authorized decisionmaker. A synthetic warning arrives; its untreated hazard state is sealed. An additional observation is available, but review costs one tick. Your judgment is logged before the simulated outcome is revealed. No real person, site, or system is at risk.</p><div class="grid"><article class="panel"><div class="date" id="trialNo"></div><h3 id="packet"></h3><p>Messenger: <strong id="packetIdentity"></strong><br>Evidence score: <strong id="packetEvidence"></strong><br>Deadline: <strong id="packetDeadline"></strong></p><p id="trialReview" hidden>Additional observation: <strong id="reviewSignal"></strong></p><div class="buttonrow"><button id="trialAct" class="primary">Intervene</button><button id="trialHold">Hold</button><button id="trialAsk">Request review</button></div></article><article class="panel"><h3>Ledger of judgment</h3><p id="trialFeedback" aria-live="polite"></p><div class="buttonrow"><button id="trialReveal" disabled>Reveal outcome</button><button id="trialNext">Next docket</button><button id="downloadTrials">Export revealed decisions</button></div><p id="trialCount" class="muted">0 revealed decisions in this browser session</p></article></div><small>Practice exercise only. Review and action timing are imposed assumptions; this is neither a human-subjects study nor an evaluation of the reader.</small></section>
+<section class="section" id="experiment"><div class="eyebrow">Act IV · The counterfactual</div><h2>CAS-001 · Institutional warning experiment</h2><p class="lead">Matched synthetic cases across four policies. Rank-weighted and identity-blind use the same observations, threshold and two-tick latency; their sole rule difference is the direct status term. Signal-only and accept-all are explicitly different-policy controls. Select a scenario, change assumptions, and export the complete aggregate record.</p><div class="panel"><div class="controls"><label for="scenario">Evidence environment<select id="scenario"><option value="independent">Independent observations</option><option value="status-skew">Status skew (hazards more often low-status)</option><option value="common-mode">Common-mode review (r = e)</option><option value="captured">Captured review (r follows status)</option></select></label><label for="seed">Starting integer seed<input type="number" id="seed" min="1" max="4294967295" value="1701"></label><label for="seeds">Number of seeds<input type="number" id="seeds" min="1" max="100" value="24"></label><label for="cases">Cases / seed<input type="number" id="cases" min="1" max="5000" value="400"></label><label for="prevalence">Hazard prevalence <output id="prevalenceVal"></output><input type="range" id="prevalence" min="0" max="1" step=".01" value=".35"></label><label for="batchThreshold">Threshold <output id="batchThresholdVal"></output><input type="range" id="batchThreshold" min="0" max="1" step=".01" value=".60"></label><label for="batchWeight">Direct status weight <output id="batchWeightVal"></output><input type="range" id="batchWeight" min="0" max=".5" step=".01" value=".22"></label><label for="lossCost">Cost per intervention <output id="lossCostVal"></output><input type="range" id="lossCost" min="0" max="10" step=".25" value="1"></label></div><div class="buttonrow"><button class="primary" id="run">Run matched experiment</button><button id="download" disabled>Export JSON</button></div><p id="batchStatus" aria-live="polite" class="muted"></p></div><div class="stats"><div class="panel"><small>Cases / arm</small><div class="metric" id="nCases"></div></div><div class="panel"><small>Warned hazards / arm</small><div class="metric" id="nWarned"></div></div><div class="panel"><small>Δ Cassandra rate</small><div class="metric" id="deltaC"></div></div><div class="panel"><small>Δ loss / case</small><div class="metric" id="deltaLoss"></div></div></div><div class="panel"><h3>Warning ignored (C)</h3><div id="chart" aria-label="Cassandra rates by policy"></div><div class="tablewrap" role="region" aria-label="Metrics by policy" tabindex="0"><table><thead><tr><th scope="col">Policy</th><th scope="col">C</th><th scope="col">Effective miss</th><th scope="col">False action</th><th scope="col">Identity flip</th><th scope="col">Unwarned hazards</th><th scope="col">Prevented</th><th scope="col">Harm</th><th scope="col">Action ticks</th><th scope="col">Loss / case</th></tr></thead><tbody id="results"></tbody></table></div><p id="pairCounts" class="muted"></p><p class="muted">C = no intervention among warned latent hazards; effective miss adds late action; false action = actions among warned safe cases; controlled identity flip = changed actions when rank is swapped with all other observed fields held fixed; action ticks = mean latency among interventions. Null denominator shown as —. Loss = 10 per unprevented hazard + intervention cost per action.</p></div></section>
+<section class="section" id="historicals"><div class="eyebrow">Act V · The archive</div><h2>Historicals: warnings across time</h2><p class="lead">These sourced historical examples inform experimental design, not the numerical dataset. The fictional passages are explicitly marked. No counterfactual outcome is assigned to any real case.</p><article class="historical"><div class="date">Myth / reception</div><h3>I. The daughter of Troy</h3><p class="tag">Literary frame · not empirical evidence</p><p>In the old story, Cassandra is given sight and denied belief. The terrible part of her gift is not the knowledge itself but the absence of a route by which knowledge can become action. In this fictional chamber we ask what Troy would need besides a prophet: a public record, an inspection that does not depend on rank, a reversible decision, and the authority to close a gate.</p><p class="question">What would a city do if a second prophet, equally confident and equally unwelcome, warned of the opposite danger?</p><details><summary>Evidence boundary &amp; sources</summary><p>Myth supplies the metaphor, not the validation. A person who is disbelieved is not thereby accurate.</p></details></article><article class="historical"><div class="date">Vienna · 1847–1849</div><h3>II. The basin of water</h3><p class="tag">Historical analogy · observational evidence</p><p>Ignaz Semmelweis introduced chlorine handwashing in a maternity clinic in 1847 after investigating differences in puerperal fever mortality. Mortality fell sharply following the intervention. His explanation preceded modern bacteriology, and the reception of his evidence was complicated by incomplete publication and disagreement over mechanism. The lesson is to make an intervention testable even when its causal explanation remains incomplete.</p><p class="question">Would you approve a bounded hygiene trial while requiring continuing measurement, even without a settled mechanism?</p><details><summary>Evidence boundary &amp; sources</summary><p>Retrospective historical observations are not a randomized trial, and the reception cannot be reduced to a single prejudice. Do not infer that every unconventional medical claim is true.</p><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2870773/" target="_blank" rel="noopener noreferrer">Historical review, 2008 ↗</a></p><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12103370/" target="_blank" rel="noopener noreferrer">Publication and interpretation review, 2025 ↗</a></p></details></article><article class="historical"><div class="date">United States · 1986</div><h3>III. The cold morning</h3><p class="tag">Official investigation · warning-to-authority failure</p><p>The Rogers Commission identified inadequate communication of engineering concerns in the Challenger launch decision. It concluded that key decisionmakers lacked important information about earlier seal problems and opposition to proceeding. A warning is not an institutional intervention until the information reaches someone with authority to act and that authority can be exercised.</p><p class="question">Can an engineer independently challenge an authorization, and can the person receiving the challenge actually suspend a decision?</p><details><summary>Evidence boundary &amp; sources</summary><p>This is a documented accident investigation, not a recreation or quantitative inference about this lab's policies. We do not simulate the accident or its victims.</p><p><a href="https://www.nasa.gov/history/rogersrep/v1ch5.htm" target="_blank" rel="noopener noreferrer">Rogers Commission, chapter V ↗</a></p><p><a href="https://www.nasa.gov/history/rogersrep/v1ch6.htm" target="_blank" rel="noopener noreferrer">Rogers Commission, chapter VI ↗</a></p></details></article><article class="historical"><div class="date">Global computing · 1997–2000</div><h3>IV. The disaster that did not arrive</h3><p class="tag">Counterfactual caution · intervention</p><p>The year-2000 date problem was recognized as a risk to essential computer systems. GAO documented testing, remediation and continuity planning before the rollover, and later described limited disruptions and the importance of coordinated work. A quiet outcome can follow effective preventive action. It does not show that every earlier alarm was justified, nor that the entire risk was imaginary.</p><p class="question">How should a system credit a warning when acting on it changes the very outcome it predicted?</p><details><summary>Evidence boundary &amp; sources</summary><p>The untreated counterfactual is not directly observed. Distinguish documented defects, actual mitigation, observed outcomes and counterfactual forecasts.</p><p><a href="https://www.gao.gov/products/t-aimd-97-52" target="_blank" rel="noopener noreferrer">GAO, 1997 risk assessment ↗</a></p><p><a href="https://www.gao.gov/products/t-aimd-00-70" target="_blank" rel="noopener noreferrer">GAO, 2000 rollover assessment ↗</a></p></details></article><article class="historical"><div class="date">Laboratory · invented</div><h3>V. The false prophet</h3><p class="tag">Synthetic negative control</p><p>An unfamiliar analyst predicts a structural failure. An acclaimed director predicts one too. Both attach reports with poor provenance. Neither prediction comes true in the untreated control. The council that acts on every warning spends its entire budget on false interventions. The council that dismisses every unfamiliar voice misses genuine hazards. Cassandra cannot be a special exemption from evidence.</p><p class="question">Can you reject a warning without humiliating the speaker, and keep a route open for new evidence?</p><details><summary>Evidence boundary &amp; sources</summary><p>This scene is fictional. The accept-all control in CAS-001 measures the tradeoff in a specified generated world.</p></details></article></section>
+<section class="section" id="method"><div class="eyebrow">Act VI · The method</div><h2>What the experiment is allowed to say</h2><div class="equation">C = Pr(A = 0 | W = 1, Y⁽⁰⁾ = 1)<br>C<sub>eff</sub> = Pr(not timely | W = 1, Y⁽⁰⁾ = 1)</div><p>Y⁽⁰⁾ is latent untreated harm in a generated case; W is the warning and A is a decision to intervene. The generator knows Y⁽⁰⁾; policies do not. Timely intervention prevents modeled harm by construction. Unwarned hazards are reported separately. No observational record can generally identify this counterfactual without further design and assumptions.</p><div class="grid"><article class="panel"><h3>Positive and negative controls</h3><p>Zero status weight forces equality between the two matched decision policies. Accept-all cannot ignore a warning but incurs false interventions. Common-mode review repeats existing evidence. Captured review makes the review score a status proxy; blind identity does not magically make it independent.</p></article><article class="panel"><h3>Evidence before authority</h3><p>Before action: exact proposition, evidence ancestry, authorized scope, counterparty and deadline. After challenge: independent adjudication, authorized reversal and observed effect. A signed record is not proof that evidence was accurate or that the actor is genuinely independent.</p></article></div><h3 style="margin-top:1.5rem">Boundaries and next gate</h3><p>The committed default run is a deterministic illustrative execution. No validated institutional model, human trial, causal finding about real identity discrimination, physical theory, or AI safety efficacy follows. The confirmatory protocol is a <strong>draft</strong> awaiting independent review, locked holdout seeds, cost assumptions and power analysis. Do not tune thresholds against the illustrative output and call it confirmation.</p><div class="buttonrow"><a class="cta" href="research/PROTOCOL.md">Protocol</a><a class="cta" href="results/illustrative.json">Frozen illustrative data</a><a class="cta" href="https://github.com/enuminous/EFMW-Cassandra-Effect">Repository</a></div></section>
+<footer><p>Monolithic LLC · EFMW-CAS-001 · Cassandra v0.1.0 · 30 November 2026</p><p><a href="https://github.com/enuminous/EFMW">EFMW</a> / <a href="https://github.com/enuminous/EFMW-EXP-001">Residual memory</a> / <a href="https://github.com/enuminous/Imperium">Imperium</a> / <a href="https://github.com/enuminous/Autonomy">Autonomy</a> / <a href="https://github.com/enuminous/Coordination">Orion</a>. No automatic data collection, login, model call, or external action. Local browser state is not uploaded.</p><p class="prose">Let the city listen; let the warning stand trial; let the judgment be reversible.</p></footer></main><noscript><p style="padding:2rem">JavaScript is required for the local experiments. The literary and historical archive remains readable.</p></noscript>
+<script id="cassandra-engine">
+/* Cassandra: deterministic synthetic model, no empirical claims. */
+const Cassandra = (function makeEngine(){
+  "use strict";
+  const VERSION="CAS-001/v0.1.0";
+  const scenarios=["independent","status-skew","common-mode","captured"];
+  const arms=["ranked","blind","signal-only","accept-all"];
+  const defaults={seeds:24,cases:400,seed:1701,prevalence:.35,sensitivity:.80,falseWarning:.25,threshold:.60,statusWeight:.22,reviewWeight:.35,harmCost:10,actionCost:1};
+  function validate(p={}){
+    const c={...defaults,...p};
+    for(const key of ["seed","seeds","cases"])if(!Number.isSafeInteger(c[key])||c[key]<1||c[key]>(key==="seed"?4294967295:key==="seeds"?100:5000))throw Error("Invalid "+key);
+    for(const key of ["prevalence","sensitivity","falseWarning","threshold","statusWeight","reviewWeight"])if(!Number.isFinite(c[key])||c[key]<0||c[key]>1)throw Error("Invalid "+key);
+    for(const key of ["harmCost","actionCost"])if(!Number.isFinite(c[key])||c[key]<0||c[key]>1000)throw Error("Invalid "+key);
+    return c;
+  }
+  function rng(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
+  function draw(r,config,scenario){
+    if(!scenarios.includes(scenario))throw Error("Unknown scenario");
+    // Consume exactly six variates in every scenario; same latent cases across arms and scenarios.
+    const u=Array.from({length:6},r);
+    const y=u[0]<config.prevalence?1:0;
+    const w=u[1]<(y?config.sensitivity:config.falseWarning)?1:0;
+    const e=y?.30+.70*u[2]:.70*u[2];
+    const independent=y?.30+.70*u[3]:.70*u[3];
+    const high=u[4]<(scenario==="status-skew"?(y?.20:.80):.50);
+    const s=high?1:-1;
+    const review=scenario==="common-mode"?e:scenario==="captured"?(high?.90:.10):independent;
+    const deadline=1+Math.floor(5*u[5]);
+    return {y,w,e,r:review,s,deadline};
+  }
+  function decision(observation,arm,p={}){
+    if(!arms.includes(arm))throw Error("Unknown arm");
+    const c={...defaults,...p};
+    const {w,e,r,s}=observation; // latent truth and deadline are deliberately unavailable to the policy
+    const base=(1-c.reviewWeight)*e+c.reviewWeight*r;
+    const score=arm==="ranked"?base+c.statusWeight*s:arm==="blind"?base:arm==="signal-only"?e:1;
+    const latency=arm==="ranked"||arm==="blind"?2:1;
+    return {act:!!w&&(arm==="accept-all"||score>=c.threshold),score,latency};
+  }
+  function observation(x){return {w:x.w,e:x.e,r:x.r,s:x.s};}
+  function outcome(x,d,c){
+    const timely=d.act&&d.latency<=x.deadline;
+    const harm=x.y===1&&!timely;
+    return {timely,harm,cost:Number(harm)*c.harmCost+Number(d.act)*c.actionCost};
+  }
+  function empty(){return {n:0,warnings:0,hazards:0,warnedHazards:0,warnedSafe:0,unwarnedHazards:0,actions:0,missedWarned:0,lateWarned:0,falseActions:0,prevented:0,harm:0,loss:0,latencySum:0,swaps:0};}
+  function accumulate(m,x,d,q,swap){
+    m.n++;m.warnings+=x.w;m.hazards+=x.y;
+    m.warnedHazards+=x.w*x.y;m.warnedSafe+=x.w*(1-x.y);
+    m.unwarnedHazards+=(1-x.w)*x.y;
+    m.actions+=Number(d.act);
+    m.missedWarned+=Number(x.w&&x.y&&!d.act);
+    m.lateWarned+=Number(x.w&&x.y&&d.act&&!q.timely);
+    m.falseActions+=Number(d.act&&!x.y);
+    m.prevented+=Number(x.y&&q.timely);m.harm+=Number(q.harm);
+    m.loss+=q.cost;m.latencySum+=d.act?d.latency:0;
+    m.swaps+=Number(x.w&&d.act!==swap.act);
+  }
+  const div=(a,b)=>b?a/b:null;
+  function finish(m){return {...m,cassandra:div(m.missedWarned,m.warnedHazards),effectiveMiss:div(m.missedWarned+m.lateWarned,m.warnedHazards),falseIntervention:div(m.falseActions,m.warnedSafe),controlledIdentityFlip:div(m.swaps,m.warnings),meanActionLatency:div(m.latencySum,m.actions),meanLoss:m.loss/m.n};}
+  function run(p={},selected=scenarios){
+    const c=validate(p);
+    if(!Array.isArray(selected)||!selected.length||new Set(selected).size!==selected.length||selected.some(s=>!scenarios.includes(s)))throw Error("Invalid scenarios");
+    const results=[];
+    for(const scenario of selected){
+      const totals=Object.fromEntries(arms.map(a=>[a,empty()]));
+      const pairs={rankedOnly:0,blindOnly:0,both:0,neither:0};
+      for(let k=0;k<c.seeds;k++){
+        const rand=rng((c.seed+k)>>>0);
+        for(let j=0;j<c.cases;j++){
+          const x=draw(rand,c,scenario),o=observation(x);
+          const ds=Object.fromEntries(arms.map(a=>[a,decision(o,a,c)]));
+          if(x.w&&x.y){const rank=ds.ranked.act,blind=ds.blind.act;pairs[rank?(blind?"both":"rankedOnly"):(blind?"blindOnly":"neither")]++;}
+          for(const arm of arms){const d=ds[arm];accumulate(totals[arm],x,d,outcome(x,d,c),decision({...o,s:-o.s},arm,c));}
+        }
+      }
+      const metrics=Object.fromEntries(arms.map(a=>[a,finish(totals[a])]));
+      const a=metrics.ranked,b=metrics.blind;
+      results.push({scenario,metrics,pairedWarnedHazards:pairs,delta:{cassandra:b.cassandra===null?null:a.cassandra-b.cassandra,falseIntervention:b.falseIntervention===null?null:b.falseIntervention-a.falseIntervention,meanLoss:a.meanLoss-b.meanLoss}});
+    }
+    return {version:VERSION,classification:"SYNTHETIC_ILLUSTRATIVE",config:c,results};
+  }
+  return {VERSION,scenarios,arms,defaults,validate,rng,draw,decision,observation,outcome,run};
+})();
+if(typeof module!=="undefined")module.exports=Cassandra;
+</script><script>
+(function browser(){
+  "use strict";
+  const E=Cassandra,$=id=>document.getElementById(id);
+  const pct=x=>x===null?"—":(100*x).toFixed(2)+"%";
+  const num=x=>x===null?"—":Number(x).toFixed(2);
+  const fmt=x=>Number(x).toFixed(3);
+  const names={"ranked":"Rank-weighted","blind":"Identity-blind","signal-only":"Signal only","accept-all":"Accept all"};
+  const scenarioNames={"independent":"Independent observations","status-skew":"Status skew","common-mode":"Common-mode evidence","captured":"Captured reviewer"};
+  const labels={evidence:"Evidence strength",review:"Review strength",identityWeight:"Status weight",gate:"Decision threshold",lossCost:"Intervention cost"};
+  let current=null;
+  function text(id,v){$(id).textContent=v;}
+  function controls(){
+    const e=+$("evidence").value,r=+$("review").value,weight=+$("identityWeight").value,t=+$("gate").value;
+    for(const [id,val] of [["evidence",e],["review",r],["identityWeight",weight],["gate",t]])text(id+"Val",fmt(val));
+    const o={w:1,e,r,s:1},cfg={threshold:t,statusWeight:weight};
+    const a=E.decision(o,"ranked",cfg),b=E.decision({...o,s:-1},"ranked",cfg),blind=E.decision(o,"blind",cfg);
+    for(const [id,d] of [["high",a],["low",b],["blind",blind]]){
+      text(id+"Score",fmt(d.score));text(id+"Act",d.act?"INTERVENE":"HOLD");
+      $(id+"Act").className=d.act?"decision yes":"decision no";
+    }
+    text("identityVerdict",a.act===b.act?"The label changes the score, but not the decision at this setting.":"IDENTITY FLIP: identical warning and evidence, different decision.");
+    text("blindVerdict","Identity-blind score is invariant under swapping rank while evidence and review are held fixed. This is a controlled direct effect, not proof against hidden proxy bias.");
+  }
+  for(const id of ["evidence","review","identityWeight","gate"])$(id).addEventListener("input",controls);
+  $("resetIdentity").addEventListener("click",()=>{for(const [id,v] of [["evidence",.5],["review",.5],["identityWeight",.22],["gate",.6]])$(id).value=v;controls();});
+  let trial=0,packet=null,choice=null,records=[];
+  const stories=["A public water sensor reports an anomalous reading.","A maintenance analyst flags an unexpected thermal signature.","A test team reports an inconsistency in an automated approval system.","A records clerk flags a possible date-related calculation fault."];
+  function newTrial(){
+    trial++;choice=null;
+    const cfg=E.validate({seed:1100+trial});
+    // Draw conditioned on a warning; no outcome presented before a choice.
+    const rand=E.rng(cfg.seed);do{packet=E.draw(rand,cfg,"independent");}while(!packet.w);
+    text("trialNo","Docket "+trial);text("packet",stories[(trial-1)%stories.length]);
+    text("packetIdentity",packet.s===1?"Senior director":"Uncredentialed external analyst");
+    text("packetEvidence",fmt(packet.e));text("packetDeadline",packet.deadline+" ticks");
+    text("trialFeedback","The outcome is sealed. Choose an action or request an additional observation.");
+    $("trialReview").hidden=true; $("trialReveal").disabled=true;
+    for(const id of ["trialAct","trialHold","trialAsk"])$(id).disabled=false;
+  }
+  function choose(act,latency,reviewed){
+    if(choice)return;
+    choice={act,latency,reviewed};for(const id of ["trialAct","trialHold","trialAsk"])$(id).disabled=true;
+    $("trialReveal").disabled=false;text("trialFeedback","Decision recorded before outcome: "+(act?"intervene":"hold")+"; "+latency+" tick(s). Reveal the simulated outcome.");
+  }
+  $("trialAct").addEventListener("click",()=>choose(true,$("trialReview").hidden?1:2,!$("trialReview").hidden));
+  $("trialHold").addEventListener("click",()=>choose(false,$("trialReview").hidden?1:2,!$("trialReview").hidden));
+  $("trialAsk").addEventListener("click",()=>{if(choice)return;$("trialReview").hidden=false;text("reviewSignal",fmt(packet.r));$("trialAsk").disabled=true;text("trialFeedback","Additional evidence costs one tick. Decide now, without seeing latent truth.");});
+  $("trialReveal").addEventListener("click",()=>{
+    if(!choice||$("trialReveal").disabled)return;
+    const q=E.outcome(packet,choice,E.defaults);
+    records.push({trial,packet:{...packet},choice:{...choice},outcome:q});
+    text("trialFeedback","Untreated hazard: "+(packet.y?"present":"absent")+". "+(q.timely?"Intervention in time.":choice.act?"Intervention too late.":"No intervention.")+" Realized simulated harm: "+(q.harm?"yes":"no")+". Loss units: "+q.cost+".");
+    $("trialReveal").disabled=true;text("trialCount",records.length+" revealed decisions in this browser session");
+  });
+  $("trialNext").addEventListener("click",newTrial);
+  function run(){
+    try {
+      const cfg=E.validate({seed:+$("seed").value,seeds:+$("seeds").value,cases:+$("cases").value,prevalence:+$("prevalence").value,threshold:+$("batchThreshold").value,statusWeight:+$("batchWeight").value,actionCost:+$("lossCost").value});
+      current=E.run(cfg,[$("scenario").value]);const row=current.results[0];const m=row.metrics;
+      text("nCases",m.ranked.n.toLocaleString());text("nWarned",m.ranked.warnedHazards.toLocaleString());
+      text("deltaC",row.delta.cassandra===null?"—":(100*row.delta.cassandra).toFixed(2)+" pp");
+      text("deltaLoss",num(row.delta.meanLoss));
+      const tbody=$("results");tbody.replaceChildren();
+      for(const arm of E.arms){
+        const q=m[arm];const tr=document.createElement("tr");
+        for(const v of [names[arm],pct(q.cassandra),pct(q.effectiveMiss),pct(q.falseIntervention),pct(q.controlledIdentityFlip),q.unwarnedHazards,q.prevented,q.harm,num(q.meanActionLatency),num(q.meanLoss)]){
+          const td=document.createElement("td");td.textContent=v;tr.appendChild(td);
+        }tbody.appendChild(tr);
+      }
+      const chart=$("chart");chart.replaceChildren();
+      for(const arm of E.arms){
+        const q=m[arm],item=document.createElement("div"),caption=document.createElement("div"),track=document.createElement("div"),fill=document.createElement("div");
+        item.className="chartrow";caption.textContent=names[arm]+" · "+pct(q.cassandra);
+        track.className="track";fill.className="fill";fill.style.width=(100*(q.cassandra??0))+"%";track.appendChild(fill);item.append(caption,track);chart.appendChild(item);
+      }
+      text("pairCounts","Warned hazards: ranked only "+row.pairedWarnedHazards.rankedOnly+"; blind only "+row.pairedWarnedHazards.blindOnly+"; both "+row.pairedWarnedHazards.both+"; neither "+row.pairedWarnedHazards.neither+".");
+      text("batchStatus",scenarioNames[row.scenario]+": generated locally from the displayed configuration. Positive ΔC = fewer missed warnings under blind; positive Δloss = lower blind loss. Neither is guaranteed.");
+      $("download").disabled=false;
+    }catch(err){text("batchStatus",err.message);current=null;$("download").disabled=true;}
+  }
+  $("run").addEventListener("click",run);
+  for(const id of ["prevalence","batchThreshold","batchWeight","lossCost"]){
+    $(id).addEventListener("input",()=>text(id+"Val",num(+$(id).value)));text(id+"Val",num(+$(id).value));
+  }
+  function save(name,value){
+    const blob=new Blob([JSON.stringify(value,null,2)+"\n"],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  $("download").addEventListener("click",()=>{if(current)save("cassandra-CAS-001-results.json",current);});
+  $("downloadTrials").addEventListener("click",()=>save("cassandra-human-docket.json",{classification:"UNCONTROLLED_LOCAL_EXERCISE",version:E.VERSION,records}));
+  controls();newTrial();run();
+})();
+</script></body></html>

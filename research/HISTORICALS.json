@@ -1,0 +1,74 @@
+[
+  {
+    "date": "Myth / reception",
+    "title": "I. The daughter of Troy",
+    "tag": "Literary frame · not empirical evidence",
+    "story": "In the old story, Cassandra is given sight and denied belief. The terrible part of her gift is not the knowledge itself but the absence of a route by which knowledge can become action. In this fictional chamber we ask what Troy would need besides a prophet: a public record, an inspection that does not depend on rank, a reversible decision, and the authority to close a gate.",
+    "limit": "Myth supplies the metaphor, not the validation. A person who is disbelieved is not thereby accurate.",
+    "question": "What would a city do if a second prophet, equally confident and equally unwelcome, warned of the opposite danger?",
+    "sources": []
+  },
+  {
+    "date": "Vienna · 1847–1849",
+    "title": "II. The basin of water",
+    "tag": "Historical analogy · observational evidence",
+    "story": "Ignaz Semmelweis introduced chlorine handwashing in a maternity clinic in 1847 after investigating differences in puerperal fever mortality. Mortality fell sharply following the intervention. His explanation preceded modern bacteriology, and the reception of his evidence was complicated by incomplete publication and disagreement over mechanism. The lesson is to make an intervention testable even when its causal explanation remains incomplete.",
+    "limit": "Retrospective historical observations are not a randomized trial, and the reception cannot be reduced to a single prejudice. Do not infer that every unconventional medical claim is true.",
+    "question": "Would you approve a bounded hygiene trial while requiring continuing measurement, even without a settled mechanism?",
+    "sources": [
+      [
+        "Historical review, 2008",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2870773/"
+      ],
+      [
+        "Publication and interpretation review, 2025",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12103370/"
+      ]
+    ]
+  },
+  {
+    "date": "United States · 1986",
+    "title": "III. The cold morning",
+    "tag": "Official investigation · warning-to-authority failure",
+    "story": "The Rogers Commission identified inadequate communication of engineering concerns in the Challenger launch decision. It concluded that key decisionmakers lacked important information about earlier seal problems and opposition to proceeding. A warning is not an institutional intervention until the information reaches someone with authority to act and that authority can be exercised.",
+    "limit": "This is a documented accident investigation, not a recreation or quantitative inference about this lab's policies. We do not simulate the accident or its victims.",
+    "question": "Can an engineer independently challenge an authorization, and can the person receiving the challenge actually suspend a decision?",
+    "sources": [
+      [
+        "Rogers Commission, chapter V",
+        "https://www.nasa.gov/history/rogersrep/v1ch5.htm"
+      ],
+      [
+        "Rogers Commission, chapter VI",
+        "https://www.nasa.gov/history/rogersrep/v1ch6.htm"
+      ]
+    ]
+  },
+  {
+    "date": "Global computing · 1997–2000",
+    "title": "IV. The disaster that did not arrive",
+    "tag": "Counterfactual caution · intervention",
+    "story": "The year-2000 date problem was recognized as a risk to essential computer systems. GAO documented testing, remediation and continuity planning before the rollover, and later described limited disruptions and the importance of coordinated work. A quiet outcome can follow effective preventive action. It does not show that every earlier alarm was justified, nor that the entire risk was imaginary.",
+    "limit": "The untreated counterfactual is not directly observed. Distinguish documented defects, actual mitigation, observed outcomes and counterfactual forecasts.",
+    "question": "How should a system credit a warning when acting on it changes the very outcome it predicted?",
+    "sources": [
+      [
+        "GAO, 1997 risk assessment",
+        "https://www.gao.gov/products/t-aimd-97-52"
+      ],
+      [
+        "GAO, 2000 rollover assessment",
+        "https://www.gao.gov/products/t-aimd-00-70"
+      ]
+    ]
+  },
+  {
+    "date": "Laboratory · invented",
+    "title": "V. The false prophet",
+    "tag": "Synthetic negative control",
+    "story": "An unfamiliar analyst predicts a structural failure. An acclaimed director predicts one too. Both attach reports with poor provenance. Neither prediction comes true in the untreated control. The council that acts on every warning spends its entire budget on false interventions. The council that dismisses every unfamiliar voice misses genuine hazards. Cassandra cannot be a special exemption from evidence.",
+    "limit": "This scene is fictional. The accept-all control in CAS-001 measures the tradeoff in a specified generated world.",
+    "question": "Can you reject a warning without humiliating the speaker, and keep a route open for new evidence?",
+    "sources": []
+  }
+]

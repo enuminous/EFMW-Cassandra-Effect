@@ -1,0 +1,29 @@
+{
+  "version": "CAS-001/v0.1.0",
+  "claims": [
+    {
+      "id": "CAS-C01",
+      "status": "ANALYTICAL",
+      "claim": "Blind rule is invariant to a controlled direct status-label swap",
+      "scope": "e and r held fixed; no indirect bias claim"
+    },
+    {
+      "id": "CAS-C02",
+      "status": "SYNTHETIC_EXECUTED",
+      "claim": "Illustrative default counts generated",
+      "evidence": "results/illustrative.json"
+    },
+    {
+      "id": "CAS-C03",
+      "status": "DRAFT_NOT_RUN",
+      "claim": "Prospective benchmark meets declared gates",
+      "evidence": "research/PROTOCOL.md"
+    },
+    {
+      "id": "CAS-C04",
+      "status": "UNRESOLVED",
+      "claim": "Institutional deployment reduces harm",
+      "evidence": null
+    }
+  ]
+}
