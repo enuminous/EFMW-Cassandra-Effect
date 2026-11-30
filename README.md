@@ -10,6 +10,7 @@ Cassandra is a literary and computational laboratory for the gap between detecti
 - [Illustrative execution](results/REPORT.md) and [JSON](results/illustrative.json).
 - [Historical source register](research/HISTORICALS.json) — sources, counterfactual limits, and fictional negative control.
 - [Model](src/cassandra.js), [tests](tests/test.js), [CLI](scripts/run.js).
+- [Lean submodel](formal/README.md) — fixed-point formalization of the decision rules and identity-invariance claims; build with `cd formal && lake build`.
 
 ## Reproduce
 Requires Node.js 22 (standard library only).
